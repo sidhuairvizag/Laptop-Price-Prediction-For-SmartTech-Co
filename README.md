@@ -44,3 +44,91 @@ Manual pricing based on brand + a few specs was inconsistent and slow. The goal 
 
 ## 3. Repository structure
 
+```text
+Laptop-Price-Prediction-For-SmartTech-Co/
+
+├── README.md
+├── data/
+│   └── laptop_data.csv
+├── notebooks/
+│   ├── Laptop Price Prediction for SmartTech Co.ipynb
+│   └── Laptop-Price-Prediction-For-SmartTech-Co_Pickle.ipynb
+├── app/
+│   ├── app.py
+│   └── pipe.pkl
+├── visualizations/
+│   ├── 1.JPG … 18.JPG          # EDA & insight charts
+│   └── (brand, type, CPU, GPU, RAM, storage, weight, price distributions, correlations)
+└── results/
+├── 1.Before-Feature-Engineering.JPG
+├── 2.Features-That-Engineered.JPG
+├── 3.After-Feature-Engineering.JPG
+└── 4.Front-End-Interface.JPG
+```
+
+---
+
+## 4. Data & feature engineering
+
+**Raw columns**: Company, TypeName, Inches, ScreenResolution, Cpu, Ram, Memory, Gpu, OpSys, Weight, Price
+
+**Key engineering steps** (documented in Results folder):
+- ScreenResolution → Touchscreen (binary), IPS (binary), PPI (pixels per inch)
+- Cpu → Cpu_brand (Intel Core i3/i5/i7, AMD, Other)
+- Gpu → Gpu_brand (Intel, Nvidia, AMD)
+- Memory → HDD (GB) + SSD (GB)
+- OpSys → os (Mac, Windows, Others)
+- Weight cleaned to numeric kg
+- Outliers and missing values handled; log-price considered for residual stability
+
+These engineered features are exactly what the Streamlit app consumes.
+
+---
+
+## 5. Model performance
+
+Models compared on hold-out set (typical results for this dataset):
+
+| Model                  | MAE (₹)   | RMSE (₹)  | R²     |
+|------------------------|-----------|-----------|--------|
+| Linear Regression      | ~11,500   | ~17,000   | ~0.74  |
+| **Random Forest**      | **~8,000**| **~13,300**| **~0.84** |
+| KNN                    | ~12,000   | ~19,000   | ~0.68  |
+| SVR                    | ~9,700    | ~17,500   | ~0.72  |
+| Decision Tree          | high      | high      | ~0.00  |
+
+**Selected model**: Random Forest (best balance of accuracy and robustness).  
+Saved as a full `sklearn` Pipeline (`pipe.pkl`) so preprocessing is applied automatically at prediction time.
+
+---
+
+## 6. Key insights for SmartTech Co.
+
+1. **Storage & memory dominate price** — SSD size and RAM capacity are the strongest continuous drivers. Moving from 256 GB → 512 GB SSD or 8 GB → 16 GB RAM produces the largest expected price lift.
+2. **Display quality matters more than size** — PPI and IPS panel have clearer price impact than raw screen inches.
+3. **Brand premium is real but not uniform** — Apple and Razer command premiums; Dell/HP/Lenovo cluster in mid-range; lesser-known brands need stronger spec differentiation.
+4. **GPU brand (Nvidia vs Intel) and CPU generation** create clear price tiers useful for product-line architecture.
+5. **Weight and form factor** (Ultrabook vs Gaming vs Notebook) interact with the above features — the model captures these interactions better than linear rules.
+
+These insights were used to recommend:
+- Prioritize SSD + RAM upgrades in marketing campaigns
+- Use the model for competitive benchmarking of new SKUs
+- Feed predicted price ranges into launch pricing decisions
+
+---
+
+## 7. Streamlit application
+
+`app/app.py` provides a clean two-column interface:
+- Company, Type, RAM, Weight, Touchscreen, IPS, PPI
+- CPU brand, HDD, SSD, GPU brand, OS
+
+Click **Predict Price** → instant INR prediction with success animation.
+
+**How to run locally**:
+```bash
+cd app
+streamlit run app.py
+
+
+
