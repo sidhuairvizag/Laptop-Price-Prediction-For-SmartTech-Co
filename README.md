@@ -130,7 +130,7 @@ Click **Predict Price** → instant INR prediction with success animation.
 cd app
 streamlit run app.py
 (pipe.pkl must be in the same folder.)
-
+```
 ---
 ## 8. How to reproduce
 Open the main notebook (Laptop Price Prediction for SmartTech Co.ipynb)
