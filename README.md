@@ -149,7 +149,3 @@ streamlit run app.py
 - No time component (prices change with new CPU/GPU generations)
 - Higher prediction error on extreme configurations (very high-end or very low-end laptops)
 - Future work: add SHAP explainability, periodic retraining, and integration with internal pricing systems
-
-## 10. Relevance to Data Analyst roles
-
-This project shows end-to-end ownership of a pricing problem — from data cleaning and feature engineering to model evaluation, business insights, and a usable Streamlit interface. It demonstrates the ability to turn technical results into clear recommendations for product and pricing decisions.
