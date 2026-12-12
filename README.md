@@ -129,6 +129,17 @@ Click **Predict Price** → instant INR prediction with success animation.
 ```bash
 cd app
 streamlit run app.py
+(pipe.pkl must be in the same folder.)
 
-
-
+---
+## 8. How to reproduce
+Open the main notebook (Laptop Price Prediction for SmartTech Co.ipynb)
+Run cells top-to-bottom (data cleaning → feature engineering → EDA → model comparison → best model export)
+The second notebook handles final pipeline pickling
+Launch the Streamlit app as shown above
+---
+9. Limitations & next steps
+Dataset is ~1,300 records (public Kaggle laptop data) — good for prototype, would benefit from fresher market scrapes
+No temporal component (prices change with silicon cycles)
+Model is strong on common configurations; extreme outliers (very high-end gaming or ultra-premium) have higher error
+Future work: SHAP explainability layer, periodic retraining, integration with internal pricing database, A/B test predicted vs. actual launch prices
