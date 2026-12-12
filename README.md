@@ -132,14 +132,24 @@ streamlit run app.py
 (pipe.pkl must be in the same folder.)
 ```
 ---
+
 ## 8. How to reproduce
-Open the main notebook (Laptop Price Prediction for SmartTech Co.ipynb)
-Run cells top-to-bottom (data cleaning → feature engineering → EDA → model comparison → best model export)
-The second notebook handles final pipeline pickling
-Launch the Streamlit app as shown above
----
-9. Limitations & next steps
-Dataset is ~1,300 records (public Kaggle laptop data) — good for prototype, would benefit from fresher market scrapes
-No temporal component (prices change with silicon cycles)
-Model is strong on common configurations; extreme outliers (very high-end gaming or ultra-premium) have higher error
-Future work: SHAP explainability layer, periodic retraining, integration with internal pricing database, A/B test predicted vs. actual launch prices
+
+1. Open `notebooks/Laptop Price Prediction for SmartTech Co.ipynb`
+2. Run all cells from top to bottom (data cleaning → feature engineering → EDA → model comparison → best model export)
+3. Use the second notebook (`Laptop-Price-Prediction-For-SmartTech-Co_Pickle.ipynb`) to generate and save `pipe.pkl`
+4. Launch the Streamlit app:
+   ```bash
+   cd app
+   streamlit run app.py
+   
+## 9. Limitations & next steps
+
+- Dataset has ~1,300 records (public Kaggle data) — good for a prototype, but would benefit from larger and more recent market data
+- No time component (prices change with new CPU/GPU generations)
+- Higher prediction error on extreme configurations (very high-end or very low-end laptops)
+- Future work: add SHAP explainability, periodic retraining, and integration with internal pricing systems
+
+## 10. Relevance to Data Analyst roles
+
+This project shows end-to-end ownership of a pricing problem — from data cleaning and feature engineering to model evaluation, business insights, and a usable Streamlit interface. It demonstrates the ability to turn technical results into clear recommendations for product and pricing decisions.
